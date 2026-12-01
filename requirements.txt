@@ -1,7 +1,7 @@
 # DriveGuard AI - Core Dependencies
 tensorflow>=2.20.0
 mediapipe>=0.10.30
-opencv-python>=4.10.0
+opencv-python-headless>=4.10.0
 numpy>=2.0.0
 pandas>=2.2.0
 scikit-learn>=1.5.0
