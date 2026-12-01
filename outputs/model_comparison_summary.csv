@@ -1,0 +1,5 @@
+task,model_name,architecture,accuracy,precision_macro,recall_macro,f1_macro,roc_auc,mean_latency_ms,estimated_fps,is_best
+eye_state,eye_state:Custom CNN,Custom CNN,0.9091,0.9504,0.74,0.7982,0.825,2002.7,0.5,False
+eye_state,eye_state:MobileNetV2,MobileNetV2,0.9161,0.9538,0.76,0.8179,0.8474,1076.23,0.93,True
+yawning,yawning:Custom CNN,Custom CNN,0.7295,0.8239,0.7308,0.7089,0.7907,3388.02,0.3,False
+yawning,yawning:MobileNetV2,MobileNetV2,0.8454,0.8586,0.8459,0.8441,0.9166,1725.5,0.58,True

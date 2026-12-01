@@ -1,0 +1,18 @@
+{
+  "session_id": "20261202_000251_f071a7",
+  "source": "Live Webcam #0",
+  "start_time": "2026-12-02T00:02:51",
+  "end_time": "2026-12-02T00:03:08",
+  "duration_sec": 17.3,
+  "frames_recorded": 16,
+  "total_warnings": 0,
+  "drowsiness_warnings": 0,
+  "distraction_warnings": 0,
+  "highest_risk_level": "LOW",
+  "average_risk_score": 15.8,
+  "most_common_behaviour": "Safe driving",
+  "risk_distribution": {
+    "LOW": 16
+  },
+  "timeline_csv": "D:\\ML\\DriveGuard-AI\\outputs\\logs\\session_20261202_000251_f071a7.csv"
+}
