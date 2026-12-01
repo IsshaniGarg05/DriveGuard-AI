@@ -1,5 +1,16 @@
 # DriveGuard AI
 
+# 🚗 DriveGuard AI
+
+## 🌐 Live Demo
+[🚀 CLICK HERE TO OPEN DRIVEGUARD AI](https://driveguard-ai1.streamlit.app)
+
+DriveGuard AI is an academic, local-only driver drowsiness and distraction monitoring prototype. It combines MediaPipe FaceLandmarker geometry, eye-state and yawning Keras models, temporal persistence, a calibrated risk engine, audio/TTS alerts, a Streamlit dashboard, video upload, session reports, and Grad-CAM.
+
+> **Safety notice:** This system is not a certified automotive or medical device and must not replace attentive driving or professional safety systems.
+
+## Quick Start
+
 DriveGuard AI is an academic, local-only driver drowsiness and distraction monitoring prototype. It combines MediaPipe FaceLandmarker geometry, eye-state and yawning Keras models, temporal persistence, a calibrated risk engine, audio/TTS alerts, a Streamlit dashboard, video upload, session reports, and Grad-CAM.
 
 > **Safety notice:** This system is not a certified automotive or medical device and must not replace attentive driving or professional safety systems.
