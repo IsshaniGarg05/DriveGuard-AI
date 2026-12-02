@@ -11,10 +11,40 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from config import LOGS_DIR
+from config import BASE_DIR, LOGS_DIR
 from dashboard.theme import render_disclaimer, render_kpi_card, status_badge_html
 from src.session_manager import list_saved_sessions
 from utils.report_generator import export_session_csv, generate_pdf_report
+
+
+def _load_session_csv(
+    session_meta: Dict[str, Any],
+    path_key: str,
+    fallback_suffix: str,
+) -> pd.DataFrame:
+    """Load a session CSV only when its saved or fallback path is a file."""
+    saved_path = session_meta.get(path_key)
+    if isinstance(saved_path, str) and saved_path.strip():
+        path = Path(saved_path)
+        if not path.is_absolute():
+            path = BASE_DIR / path
+        if path.is_file():
+            return pd.read_csv(path)
+
+    session_id = session_meta.get("session_id")
+    if (
+        not isinstance(session_id, str)
+        or not session_id
+        or Path(session_id).name != session_id
+        or "/" in session_id
+        or "\\" in session_id
+    ):
+        return pd.DataFrame()
+
+    fallback_path = LOGS_DIR / f"session_{session_id}{fallback_suffix}.csv"
+    if fallback_path.is_file():
+        return pd.read_csv(fallback_path)
+    return pd.DataFrame()
 
 
 def _load_active_or_saved_session() -> Tuple[Dict[str, Any], pd.DataFrame, pd.DataFrame]:
@@ -41,16 +71,8 @@ def _load_active_or_saved_session() -> Tuple[Dict[str, Any], pd.DataFrame, pd.Da
             st.session_state.get("latest_alerts_df", pd.DataFrame()),
         )
 
-    csv_path = Path(selected_meta.get("timeline_csv", ""))
-    if not csv_path.exists():
-        csv_path = LOGS_DIR / f"session_{selected_meta['session_id']}.csv"
-    df = pd.read_csv(csv_path) if csv_path.exists() else pd.DataFrame()
-    alerts_df = pd.DataFrame()
-    alerts_path = Path(selected_meta.get("alerts_csv", ""))
-    if not alerts_path.exists():
-        alerts_path = LOGS_DIR / f"session_{selected_meta['session_id']}_alerts.csv"
-    if alerts_path.exists():
-        alerts_df = pd.read_csv(alerts_path)
+    df = _load_session_csv(selected_meta, "timeline_csv", "")
+    alerts_df = _load_session_csv(selected_meta, "alerts_csv", "_alerts")
     return selected_meta, df, alerts_df
 
 
@@ -213,7 +235,7 @@ def render_session_report() -> None:
             st.success(f"Generated PDF Report: `{pdf_path}`")
 
         last_pdf = st.session_state.get("last_pdf_path")
-        if last_pdf and Path(last_pdf).exists():
+        if last_pdf and Path(last_pdf).is_file():
             with Path(last_pdf).open("rb") as fh:
                 st.download_button(
                     "Download PDF Session Report",

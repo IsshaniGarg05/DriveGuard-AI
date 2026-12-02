@@ -165,10 +165,17 @@ class SessionManager:
 def list_saved_sessions() -> List[Dict[str, Any]]:
     """Read persisted session summary JSON files from outputs/logs."""
     summaries: List[Dict[str, Any]] = []
+    if not LOGS_DIR.is_dir():
+        return summaries
+
     for path in sorted(LOGS_DIR.glob("session_*_summary.json"), reverse=True):
+        if not path.is_file():
+            continue
         try:
             with path.open("r", encoding="utf-8") as fh:
-                summaries.append(json.load(fh))
-        except Exception:
+                summary = json.load(fh)
+        except (OSError, UnicodeError, json.JSONDecodeError):
             continue
+        if isinstance(summary, dict) and isinstance(summary.get("session_id"), str):
+            summaries.append(summary)
     return summaries

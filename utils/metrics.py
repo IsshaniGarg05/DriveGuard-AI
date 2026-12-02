@@ -130,7 +130,7 @@ def benchmark_keras_latency(
 
 def load_model_metadata(metadata_path: Path) -> Dict[str, Any]:
     """Load saved model metadata JSON safely."""
-    if not metadata_path.exists():
+    if not metadata_path.is_file():
         return {}
     try:
         with metadata_path.open("r", encoding="utf-8") as fh:
